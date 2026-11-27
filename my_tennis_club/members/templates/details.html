@@ -1,0 +1,27 @@
+{% extends "master.html" %}
+
+{% block title %}
+  Details about {{ mymember.firstname }} {{ mymember.lastname }}
+{% endblock %}
+
+{% block content %}
+  <div class="mycard">
+    <h1>{{ mymember.firstname }} {{ mymember.lastname }}</h1>
+    <p>Phone {{ mymember.phone }}</p>
+    <p>Member since: {{ mymember.joined_date }}</p>
+
+  </div>
+
+  <div class="container">
+    <h2>{{mymember.firstname}}'s special moves</h2>
+    <p>The form below contains a textarea for comments:</p>
+    <form>
+      <div class="form-group">
+        <label for="comment">Comment:</label>
+        <textarea class="form-control" rows="5" id="comment"></textarea>
+	<br>
+	<button type="button" class="btn btn-primary" >Primary</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}  
