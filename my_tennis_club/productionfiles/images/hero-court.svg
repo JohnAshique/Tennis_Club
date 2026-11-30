@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#375BDC"/></linearGradient>
+    <linearGradient id="court" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fd0"/><stop offset="1" stop-color="#2557b8"/></linearGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#sky)"/>
+  <rect y="300" width="1600" height="400" fill="#3f8f4f"/>
+  <polygon points="420,330 1180,330 1500,690 100,690" fill="url(#court)"/>
+  <g stroke="#fff" stroke-width="5" fill="none">
+    <polygon points="420,330 1180,330 1500,690 100,690"/>
+    <line x1="480" y1="330" x2="210" y2="690"/><line x1="1120" y1="330" x2="1390" y2="690"/>
+    <line x1="455" y1="390" x2="1145" y2="390"/><line x1="290" y1="590" x2="1310" y2="590"/>
+    <line x1="800" y1="390" x2="800" y2="590"/>
+  </g>
+  <rect x="250" y="455" width="1100" height="60" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-dasharray="6 6"/>
+  <rect x="250" y="452" width="1100" height="8" fill="#fff"/>
+  <circle cx="1040" cy="560" r="16" fill="#d9f23c" stroke="#a3b81f" stroke-width="2"/>
+  <circle cx="1300" cy="120" r="70" fill="#fde68a" opacity=".35"/>
+</svg>

@@ -61,3 +61,20 @@ a:link, a:visited {
   text-align:center;
   color:#375BDC;
 }
+
+/* Site-wide footer */
+.site-footer {
+  background-color: #1e293b;
+  color: #cbd5e1;
+  padding: 40px 16px 20px;
+  font-weight: 400;
+}
+.site-footer h4 { color: #ffffff; font-weight: 600; }
+.site-footer a:link, .site-footer a:visited { color: #d9f23c; }
+.site-footer .footer-copy {
+  border-top: 1px solid #334155;
+  margin-top: 20px;
+  padding-top: 16px;
+  font-size: 14px;
+  text-align: center;
+}
