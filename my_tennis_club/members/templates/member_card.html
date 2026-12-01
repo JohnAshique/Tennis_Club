@@ -1,0 +1,24 @@
+{# Shared member card used by details.html and details1.html. Shows public fields only. #}
+<div class="mycard">
+  <h1>{{ mymember.firstname }} {{ mymember.lastname }}</h1>
+
+  {% if mymember.photo %}
+    <img src="{{ mymember.photo.url }}" alt="Photo of {{ mymember }}" class="member-photo">
+  {% endif %}
+
+  <p>Phone {{ mymember.phone }}</p>
+  <p>Date of birth: {{ mymember.date_of_birth|default:"Not set" }}</p>
+  <p>Member since: {{ mymember.joined_date }}</p>
+
+  {% if mymember.membership_type %}
+    <p>Membership: {{ mymember.get_membership_type_display }}</p>
+  {% endif %}
+
+  {% if mymember.skill_level or mymember.playing_hand or mymember.preferred_play or mymember.coach %}
+    <h4 class="member-subhead">Tennis</h4>
+    {% if mymember.skill_level %}<p>Skill level: {{ mymember.get_skill_level_display }}</p>{% endif %}
+    {% if mymember.playing_hand %}<p>Plays: {{ mymember.get_playing_hand_display }}</p>{% endif %}
+    {% if mymember.preferred_play %}<p>Prefers: {{ mymember.get_preferred_play_display }}</p>{% endif %}
+    {% if mymember.coach %}<p>Coach: {{ mymember.coach }}</p>{% endif %}
+  {% endif %}
+</div>

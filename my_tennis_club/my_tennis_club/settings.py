@@ -120,6 +120,10 @@ STATIC_ROOT = BASE_DIR / 'productionfiles'
 
 STATIC_URL = 'static/'
 
+# Uploaded files (member photos)
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 #Add this in your settings.py file:
 STATICFILES_DIRS = [
     BASE_DIR / 'mystaticfiles'
