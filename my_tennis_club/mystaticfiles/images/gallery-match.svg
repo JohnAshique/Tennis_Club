@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#375BDC"/>
+  <rect x="70" y="40" width="260" height="190" fill="#2f6fd0" stroke="#fff" stroke-width="5"/><line x1="200" y1="40" x2="200" y2="230" stroke="#fff" stroke-width="7"/><line x1="70" y1="135" x2="330" y2="135" stroke="#fff" stroke-width="3"/><circle cx="260" cy="90" r="9" fill="#d9f23c"/>
+  <rect y="250" width="400" height="50" fill="#000" opacity=".35"/>
+  <text x="200" y="282" font-family="sans-serif" font-size="20" font-weight="600" fill="#fff" text-anchor="middle">Match day</text>
+</svg>

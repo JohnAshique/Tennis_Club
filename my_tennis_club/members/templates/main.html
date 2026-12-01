@@ -1,15 +1,217 @@
 {% extends "master.html" %}
+{% load static %}
 
 {% block title %}
-  My Tennis Club
+  Tuggeranong Tennis Club
+{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'home.css' %}">
 {% endblock %}
 
 {% block content %}
-  <div class="main">
-    <h1>My Tennis Club</h1>
+<div class="home">
 
-    <h3>Members</h3>
-  
-    <p>Check out all our <a href="members/">members</a></p>
-  </div>
+  <!-- 1. Hero banner -->
+  <section class="hero">
+    <h1>Tuggeranong Tennis Club</h1>
+    <p>Tennis for all ages and abilities in the heart of Tuggeranong.</p>
+    <a href="#membership" class="btn-club btn-ball">Become a Member</a>
+    <a href="{% url 'members' %}" class="btn-club btn-outline">Meet our Members</a>
+  </section>
+
+  <!-- 2. About the club -->
+  <section id="about">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-6">
+          <img src="{% static 'images/about-club.svg' %}" alt="The clubhouse next to the tennis courts" class="about-img">
+        </div>
+        <div class="col-sm-6 about-text">
+          <h2>About the club</h2>
+          <p>Tuggeranong Tennis Club is a friendly, community-run club where beginners and experienced players alike can enjoy the game. Whether you want to pick up a racket for the first time, improve your skills with a coach, or compete in club championships, there's a place for you here.</p>
+          <p>Our members range from juniors just starting out to seniors who have played for decades, and we pride ourselves on a welcoming, social atmosphere on and off the court.</p>
+          <span class="placeholder-note">Placeholder: replace with the club's own history and story</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Why join us -->
+  <section class="alt" id="why-join">
+    <div class="container">
+      <h2>Why join us?</h2>
+      <p class="lead-text">Everything you need to play, improve and make friends.</p>
+      <div class="row equal-row">
+        <div class="col-sm-6 col-md-3">
+          <div class="feature-card">
+            <div class="icon">🎾</div>
+            <h3>Quality courts</h3>
+            <p>Well-maintained courts with floodlights for evening play.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="feature-card">
+            <div class="icon">👨‍🏫</div>
+            <h3>Coaching</h3>
+            <p>Lessons for juniors and adults, from first serve to match play.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="feature-card">
+            <div class="icon">🏆</div>
+            <h3>Competitions</h3>
+            <p>Club championships, ladders and inter-club fixtures.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="feature-card">
+            <div class="icon">👨‍👩‍👧</div>
+            <h3>Community</h3>
+            <p>Social tennis, family days and events all year round.</p>
+          </div>
+        </div>
+      </div>
+      <p class="text-center"><span class="placeholder-note">Placeholder: confirm number of courts, surface and floodlights</span></p>
+    </div>
+  </section>
+
+  <!-- 4. Membership plans -->
+  <section id="membership">
+    <div class="container">
+      <h2>Membership plans</h2>
+      <p class="lead-text">Choose the membership that suits you. All plans include court access and member events.</p>
+      <div class="row equal-row">
+        <div class="col-sm-6 col-md-3">
+          <div class="plan-card">
+            <h3>Junior</h3>
+            <div class="price">$XX <small>/ year</small></div>
+            <p class="who">Under 18s, with access to junior coaching.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="plan-card featured">
+            <h3>Adult</h3>
+            <div class="price">$XX <small>/ year</small></div>
+            <p class="who">Full playing membership for ages 18–64.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="plan-card">
+            <h3>Senior</h3>
+            <div class="price">$XX <small>/ year</small></div>
+            <p class="who">Discounted membership for ages 65+.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="plan-card">
+            <h3>Family</h3>
+            <div class="price">$XX <small>/ year</small></div>
+            <p class="who">Two adults and their children under 18.</p>
+          </div>
+        </div>
+      </div>
+      <p class="text-center"><span class="placeholder-note">Placeholder: replace $XX with the club's real fees</span></p>
+    </div>
+  </section>
+
+  <!-- 5. Live club stats (from the database) -->
+  <section class="stats">
+    <div class="container">
+      <h2>The club in numbers</h2>
+      <div class="row">
+        <div class="col-sm-4">
+          <div class="stat-num">{{ member_count }}</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div class="col-sm-4">
+          <div class="stat-num">
+            {% if newest_member %}
+              <a href="{% url 'details' newest_member.id %}">{{ newest_member }}</a>
+            {% else %}
+              —
+            {% endif %}
+          </div>
+          <div class="stat-label">Newest member</div>
+        </div>
+        <div class="col-sm-4">
+          <div class="stat-num">{{ first_year|default:"—" }}</div>
+          <div class="stat-label">Members since</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Photo gallery -->
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <p class="lead-text">A glimpse of life at the club.</p>
+    <div class="gallery-grid">
+      <img src="{% static 'images/gallery-match.svg' %}" alt="Match day">
+      <img src="{% static 'images/gallery-juniors.svg' %}" alt="Junior coaching">
+      <img src="{% static 'images/gallery-social.svg' %}" alt="Social tennis">
+      <img src="{% static 'images/gallery-trophy.svg' %}" alt="Club championships">
+      <img src="{% static 'images/gallery-balls.svg' %}" alt="Open courts">
+      <img src="{% static 'images/gallery-night.svg' %}" alt="Night tennis">
+    </div>
+    <p class="text-center" style="margin-top:20px"><span class="placeholder-note">Placeholder: swap these illustrations for real club photos</span></p>
+  </section>
+
+  <!-- 7. Upcoming events -->
+  <section class="alt" id="events">
+    <div class="container">
+      <h2>Upcoming events</h2>
+      <p class="lead-text">Come along. Members and visitors are welcome.</p>
+      <div class="row equal-row">
+        <div class="col-sm-4">
+          <div class="event-card">
+            <span class="event-date">Every Saturday</span>
+            <h3>Social tennis morning</h3>
+            <p>Mixed doubles for all levels. Just turn up with your racket and we'll find you a game.</p>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="event-card">
+            <span class="event-date">Date TBC</span>
+            <h3>Club championships</h3>
+            <p>Singles and doubles competitions across all grades, finishing with a presentation night.</p>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="event-card">
+            <span class="event-date">Date TBC</span>
+            <h3>Open day</h3>
+            <p>Free come-and-try session with coaches on court. Bring friends and family.</p>
+          </div>
+        </div>
+      </div>
+      <p class="text-center"><span class="placeholder-note">Placeholder: replace with the club's real events and dates</span></p>
+    </div>
+  </section>
+
+  <!-- 8. Opening hours and location -->
+  <section id="visit">
+    <div class="container">
+      <h2>Visit us</h2>
+      <p class="lead-text">Find us in Tuggeranong, ACT.</p>
+      <div class="row">
+        <div class="col-sm-6">
+          <table class="hours-table">
+            <tr><td>Monday – Friday</td><td>7:00 am – 9:00 pm</td></tr>
+            <tr><td>Saturday</td><td>7:00 am – 6:00 pm</td></tr>
+            <tr><td>Sunday</td><td>8:00 am – 6:00 pm</td></tr>
+            <tr><td>Public holidays</td><td>8:00 am – 4:00 pm</td></tr>
+          </table>
+          <p style="margin-top:12px"><span class="placeholder-note">Placeholder: confirm real opening hours</span></p>
+        </div>
+        <div class="col-sm-6">
+          <iframe class="map-frame" title="Map of Tuggeranong, ACT" loading="lazy"
+                  src="https://maps.google.com/maps?q=Tuggeranong%20ACT&amp;z=13&amp;output=embed"></iframe>
+          <p style="margin-top:12px"><span class="placeholder-note">Placeholder: map shows Tuggeranong area; update with the club's address</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
 {% endblock %}

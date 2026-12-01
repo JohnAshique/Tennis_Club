@@ -9,6 +9,7 @@
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
   <link rel="stylesheet" href="{% static 'mystyles.css' %}">
   <title>{% block title %}{% endblock %}</title>
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
 
@@ -19,6 +20,26 @@
 
 {% block content %}
 {% endblock %}
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-4">
+        <h4>Tuggeranong Tennis Club</h4>
+        <p>Tennis for all ages and abilities.</p>
+      </div>
+      <div class="col-sm-4">
+        <h4>Contact</h4>
+        <p>Address: Tuggeranong, ACT<br>Phone: (02) XXXX XXXX<br>Email: info@example.com</p>
+      </div>
+      <div class="col-sm-4">
+        <h4>Follow us</h4>
+        <p><a href="#">Facebook</a> &middot; <a href="#">Instagram</a></p>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; {% now "Y" %} Tuggeranong Tennis Club. Contact details are placeholders.</p>
+  </div>
+</footer>
 
 </body>
 </html>

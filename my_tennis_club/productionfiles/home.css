@@ -1,0 +1,74 @@
+/* Home page styles. Everything is scoped under .home so other pages are unaffected. */
+
+.home { --blue: #375BDC; --blue-dark: #1e3a8a; --ball: #d9f23c; --ink: #1f2937; --muted: #585d74; --soft: #f4f6fb; }
+.home section { padding: 64px 16px; }
+.home h2 { color: var(--blue); font-size: 32px; margin: 0 0 12px; text-align: center; }
+.home .lead-text { text-align: center; max-width: 680px; margin: 0 auto 40px; font-weight: 400; }
+.home .alt { background: var(--soft); }
+.placeholder-note { font-size: 13px; font-weight: 400; color: #9a6b00; background: #fff7d6; border: 1px dashed #e0b84a; border-radius: 4px; padding: 2px 8px; display: inline-block; }
+
+/* 1. Hero */
+.hero {
+  position: relative; color: #fff; text-align: center;
+  padding: 120px 16px !important;
+  background: linear-gradient(rgba(15, 23, 42, .55), rgba(15, 23, 42, .55)), url("images/hero-court.svg") center / cover no-repeat;
+}
+.hero h1 { font-size: 52px; margin: 0 0 12px; color: #fff; }
+.hero p { font-size: 22px; font-weight: 400; margin: 0 auto 32px; max-width: 640px; }
+.btn-club { display: inline-block; padding: 12px 28px; margin: 6px; border-radius: 30px; font-weight: 600; text-decoration: none !important; transition: transform .2s; }
+.btn-club:hover { transform: translateY(-2px); }
+.btn-ball { background: var(--ball); color: var(--ink) !important; }
+.btn-outline { border: 2px solid #fff; color: #fff !important; }
+
+/* 2. About */
+.about-img { width: 100%; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.about-text { padding-top: 12px; }
+.about-text h2 { text-align: left; }
+.about-text p { font-weight: 400; }
+
+/* 3. Why join + 4. Membership cards */
+.feature-card, .plan-card, .event-card {
+  background: #fff; border-radius: 8px; padding: 28px 22px; margin-bottom: 24px;
+  box-shadow: 0 5px 14px rgba(51, 51, 51, .1); text-align: center; height: 100%;
+}
+.feature-card .icon { font-size: 44px; line-height: 1; margin-bottom: 12px; }
+.feature-card h3, .plan-card h3, .event-card h3 { color: var(--ink); font-size: 21px; margin: 0 0 8px; }
+.feature-card p, .event-card p { font-weight: 400; margin: 0; }
+.plan-card { border-top: 5px solid var(--blue); }
+.plan-card.featured { border-top-color: var(--ball); transform: scale(1.03); }
+.plan-card .price { font-size: 34px; color: var(--blue); margin: 10px 0; }
+.plan-card .price small { font-size: 15px; color: var(--muted); }
+.plan-card .who { font-weight: 400; min-height: 48px; }
+.equal-row { display: flex; flex-wrap: wrap; }
+.equal-row > [class*="col-"] { display: flex; flex-direction: column; }
+
+/* 5. Stats */
+.stats { background: linear-gradient(to right, var(--blue), #4D70EF); color: #fff; text-align: center; }
+.stats h2 { color: #fff; }
+.stat-num { font-size: 46px; line-height: 1.1; }
+.stat-label { font-weight: 400; opacity: .9; }
+.stats a { color: var(--ball) !important; }
+
+/* 6. Gallery */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1100px; margin: 0 auto; }
+.gallery-grid img { width: 100%; border-radius: 8px; display: block; transition: transform .25s; }
+.gallery-grid img:hover { transform: scale(1.03); }
+
+/* 7. Events */
+.event-card { text-align: left; }
+.event-date { display: inline-block; background: var(--blue); color: #fff; border-radius: 6px; padding: 4px 12px; font-size: 14px; margin-bottom: 10px; }
+
+/* 8. Hours + map */
+.hours-table { width: 100%; font-weight: 400; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 14px rgba(51,51,51,.1); }
+.hours-table td { padding: 12px 18px; border-bottom: 1px solid #eef0f5; }
+.hours-table td:last-child { text-align: right; font-weight: 600; }
+.map-frame { width: 100%; height: 320px; border: 0; border-radius: 8px; box-shadow: 0 5px 14px rgba(51,51,51,.1); }
+
+@media (max-width: 767px) {
+  .hero h1 { font-size: 36px; }
+  .hero p { font-size: 18px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-text h2 { text-align: center; margin-top: 20px; }
+  .plan-card.featured { transform: none; }
+  .map-frame { margin-top: 24px; }
+}

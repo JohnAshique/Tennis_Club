@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#0f172a"/>
+  <rect x="90" y="40" width="10" height="190" fill="#94a3b8"/><rect x="300" y="40" width="10" height="190" fill="#94a3b8"/><rect x="75" y="30" width="40" height="18" fill="#fef9c3"/><rect x="285" y="30" width="40" height="18" fill="#fef9c3"/><polygon points="95,48 40,230 160,230" fill="#fef9c3" opacity=".25"/><polygon points="305,48 240,230 360,230" fill="#fef9c3" opacity=".25"/><rect x="120" y="180" width="160" height="50" fill="#2f6fd0" stroke="#fff" stroke-width="3"/>
+  <rect y="250" width="400" height="50" fill="#000" opacity=".35"/>
+  <text x="200" y="282" font-family="sans-serif" font-size="20" font-weight="600" fill="#fff" text-anchor="middle">Night tennis</text>
+</svg>

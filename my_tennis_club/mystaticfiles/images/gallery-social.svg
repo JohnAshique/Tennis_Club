@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f97316"/>
+  <g fill="#fff"><circle cx="130" cy="90" r="22"/><rect x="110" y="115" width="40" height="80" rx="18"/><circle cx="200" cy="80" r="26"/><rect x="176" y="110" width="48" height="95" rx="20"/><circle cx="270" cy="90" r="22"/><rect x="250" y="115" width="40" height="80" rx="18"/></g>
+  <rect y="250" width="400" height="50" fill="#000" opacity=".35"/>
+  <text x="200" y="282" font-family="sans-serif" font-size="20" font-weight="600" fill="#fff" text-anchor="middle">Social tennis</text>
+</svg>
