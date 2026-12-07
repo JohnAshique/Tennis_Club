@@ -66,7 +66,7 @@ my_tennis_club/
 3. Install the dependencies:
 
    ```
-   pip install django whitenoise
+   pip install django whitenoise pillow
    ```
 
 4. Set up the database and create an admin user:

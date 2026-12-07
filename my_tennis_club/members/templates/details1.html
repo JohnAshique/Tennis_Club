@@ -5,13 +5,7 @@
 {% endblock %}
 
 {% block content %}
-  <div class="mycard">
-    <h1>{{ mymember.firstname }} {{ mymember.lastname }}</h1>
-    <p>Phone {{ mymember.phone }}</p>
-    <p>Date of birth: {{ mymember.date_of_birth|default:"Not set" }}</p>
-    <p>Member since: {{ mymember.joined_date }}</p>
-
-  </div>
+  {% include "member_card.html" %}
 
 
 
