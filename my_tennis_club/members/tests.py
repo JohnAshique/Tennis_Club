@@ -5,6 +5,7 @@ from io import BytesIO
 from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
+from django.utils import timezone
 from PIL import Image
 
 from .models import Member
@@ -68,6 +69,77 @@ class MemberPhotoTests(TestCase):
     html = self.client.get(f"/members/details/{m.id}").content.decode()
     self.assertIn(m.photo.url, html)
     self.assertEqual(self.client.get("/" + m.photo.url.lstrip("/")).status_code, 200)
+
+
+def signup_data(**extra):
+  data = dict(
+    firstname="Nova", lastname="Lee", email="nova@example.com", phone="0411 111 111",
+    membership_type="junior", payment_method="bank_transfer", agree_to_pay="on",
+  )
+  data.update(extra)
+  return data
+
+
+class SignupPageTests(TestCase):
+
+  def test_home_page_has_signup_button_and_fees(self):
+    html = self.client.get("/").content.decode()
+    self.assertIn('class="btn-signup"', html)
+    self.assertIn('href="/signup/"', html)
+    self.assertIn(f"${Member.FEES[Member.MembershipType.ADULT]}", html)
+    self.assertIn('href="/signup/?plan=family"', html)
+    self.assertNotIn("$XX", html)
+
+  def test_signup_page_shows_form_fees_and_payment_options(self):
+    html = self.client.get("/signup/").content.decode()
+    for text in ["About you", "Membership plan and fees", "Payment", "Bank transfer", "Pay at the clubhouse",
+                 f"${Member.FEES[Member.MembershipType.SENIOR]}"]:
+      self.assertIn(text, html)
+    # Club-controlled fields must not be on the public form
+    for name in ["status", "fees_paid", "membership_expiry", "coach"]:
+      self.assertNotIn(f'name="{name}"', html)
+
+  def test_plan_link_preselects_plan(self):
+    html = self.client.get("/signup/?plan=family").content.decode()
+    self.assertRegex(html, r'value="family"[^>]*checked')
+
+  def test_valid_signup_creates_unpaid_member_and_shows_payment_details(self):
+    response = self.client.post("/signup/", signup_data(), follow=True)
+    m = Member.objects.get(email="nova@example.com")
+    self.assertEqual(m.joined_date, timezone.localdate())
+    self.assertFalse(m.fees_paid)
+    self.assertEqual(m.status, Member.Status.ACTIVE)
+    self.assertEqual(m.payment_method, Member.PaymentMethod.BANK_TRANSFER)
+    self.assertRedirects(response, "/signup/thanks/")
+    html = response.content.decode()
+    self.assertIn("Welcome, Nova!", html)
+    self.assertIn(f"${Member.FEES[Member.MembershipType.JUNIOR]}", html)
+    self.assertIn(m.payment_reference, html)
+    self.assertIn("BSB", html)
+
+  def test_missing_required_fields_show_errors(self):
+    response = self.client.post("/signup/", {})
+    self.assertEqual(response.status_code, 200)
+    form = response.context["form"]
+    for name in ["firstname", "lastname", "email", "phone", "membership_type", "payment_method", "agree_to_pay"]:
+      self.assertIn(name, form.errors)
+    self.assertEqual(Member.objects.count(), 0)
+
+  def test_duplicate_email_is_rejected(self):
+    make_member(email="nova@example.com")
+    response = self.client.post("/signup/", signup_data(email="NOVA@example.com"))
+    self.assertIn("already registered", response.content.decode())
+    self.assertEqual(Member.objects.count(), 1)
+
+  def test_cannot_set_club_fields_from_the_form(self):
+    self.client.post("/signup/", signup_data(fees_paid="on", status="expired", coach="Me"))
+    m = Member.objects.get(email="nova@example.com")
+    self.assertFalse(m.fees_paid)
+    self.assertEqual(m.status, Member.Status.ACTIVE)
+    self.assertEqual(m.coach, "")
+
+  def test_thanks_page_redirects_without_a_signup(self):
+    self.assertRedirects(self.client.get("/signup/thanks/"), "/signup/")
 
 
 class MemberAdminTests(TestCase):

@@ -39,6 +39,7 @@
 .plan-card .price { font-size: 34px; color: var(--blue); margin: 10px 0; }
 .plan-card .price small { font-size: 15px; color: var(--muted); }
 .plan-card .who { font-weight: 400; min-height: 48px; }
+.btn-plan { background: var(--blue); color: #fff !important; margin-top: auto; padding: 8px 24px; }
 .equal-row { display: flex; flex-wrap: wrap; }
 .equal-row > [class*="col-"] { display: flex; flex-direction: column; }
 

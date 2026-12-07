@@ -28,6 +28,19 @@ class Member(models.Model):
     DOUBLES = "doubles", "Doubles"
     BOTH = "both", "Singles and doubles"
 
+  class PaymentMethod(models.TextChoices):
+    BANK_TRANSFER = "bank_transfer", "Bank transfer"
+    CLUBHOUSE = "clubhouse", "Pay at the clubhouse"
+
+  # Yearly fees in whole dollars. PLACEHOLDERS: replace with the club's real fees.
+  # Used by the home page plans and the sign-up page, so this is the only place to change them.
+  FEES = {
+    MembershipType.JUNIOR: 120,
+    MembershipType.ADULT: 250,
+    MembershipType.SENIOR: 180,
+    MembershipType.FAMILY: 450,
+  }
+
   # Basic details
   firstname = models.CharField(max_length=255)
   lastname = models.CharField(max_length=255)
@@ -47,6 +60,7 @@ class Member(models.Model):
   status = models.CharField(max_length=10, choices=Status.choices, default=Status.ACTIVE)
   membership_expiry = models.DateField(null=True, blank=True)
   fees_paid = models.BooleanField(default=False)
+  payment_method = models.CharField(max_length=13, choices=PaymentMethod.choices, blank=True)
 
   # Tennis
   skill_level = models.CharField(max_length=12, choices=SkillLevel.choices, blank=True)
@@ -56,3 +70,13 @@ class Member(models.Model):
 
   def __str__(self):
     return f"{self.firstname} {self.lastname}"
+
+  @property
+  def fee(self):
+    """Yearly fee for this member's plan, or None if no plan is set."""
+    return self.FEES.get(self.membership_type)
+
+  @property
+  def payment_reference(self):
+    """Reference the member quotes when paying, so the club can match the payment."""
+    return f"TTC-{self.pk:04d}"
