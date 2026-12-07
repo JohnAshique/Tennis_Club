@@ -16,7 +16,7 @@
   <section class="hero">
     <h1>Tuggeranong Tennis Club</h1>
     <p>Tennis for all ages and abilities in the heart of Tuggeranong.</p>
-    <a href="#membership" class="btn-club btn-ball">Become a Member</a>
+    <a href="{% url 'signup' %}" class="btn-club btn-ball">Become a Member</a>
     <a href="{% url 'members' %}" class="btn-club btn-outline">Meet our Members</a>
   </section>
 
@@ -82,36 +82,18 @@
       <h2>Membership plans</h2>
       <p class="lead-text">Choose the membership that suits you. All plans include court access and member events.</p>
       <div class="row equal-row">
+        {% for plan in plans %}
         <div class="col-sm-6 col-md-3">
-          <div class="plan-card">
-            <h3>Junior</h3>
-            <div class="price">$XX <small>/ year</small></div>
-            <p class="who">Under 18s, with access to junior coaching.</p>
+          <div class="plan-card{% if plan.featured %} featured{% endif %}">
+            <h3>{{ plan.label }}</h3>
+            <div class="price">${{ plan.fee }} <small>/ year</small></div>
+            <p class="who">{{ plan.who }}</p>
+            <a href="{% url 'signup' %}?plan={{ plan.value }}" class="btn-club btn-plan">Join</a>
           </div>
         </div>
-        <div class="col-sm-6 col-md-3">
-          <div class="plan-card featured">
-            <h3>Adult</h3>
-            <div class="price">$XX <small>/ year</small></div>
-            <p class="who">Full playing membership for ages 18–64.</p>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-3">
-          <div class="plan-card">
-            <h3>Senior</h3>
-            <div class="price">$XX <small>/ year</small></div>
-            <p class="who">Discounted membership for ages 65+.</p>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-3">
-          <div class="plan-card">
-            <h3>Family</h3>
-            <div class="price">$XX <small>/ year</small></div>
-            <p class="who">Two adults and their children under 18.</p>
-          </div>
-        </div>
+        {% endfor %}
       </div>
-      <p class="text-center"><span class="placeholder-note">Placeholder: replace $XX with the club's real fees</span></p>
+      <p class="text-center"><span class="placeholder-note">Placeholder fees: set the club's real fees in members/models.py (Member.FEES)</span></p>
     </div>
   </section>
 

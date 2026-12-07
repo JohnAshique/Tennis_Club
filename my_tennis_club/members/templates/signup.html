@@ -1,0 +1,133 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}
+  Sign up | Tuggeranong Tennis Club
+{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'signup.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="signup">
+  <div class="container">
+    <h1>Become a member</h1>
+    <p class="lead-text">Fill in your details, choose a plan and tell us how you'll pay. Fields marked <span class="req">*</span> are required.</p>
+
+    {% if form.errors %}
+      <div class="alert alert-danger">Please fix the highlighted fields below.</div>
+    {% endif %}
+    {% for error in form.non_field_errors %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endfor %}
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      <!-- 1. About you -->
+      <div class="signup-card">
+        <h2><span class="step">1</span> About you</h2>
+        <div class="row">
+          <div class="col-sm-6">{% include "_field.html" with field=form.firstname %}</div>
+          <div class="col-sm-6">{% include "_field.html" with field=form.lastname %}</div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6">{% include "_field.html" with field=form.email %}</div>
+          <div class="col-sm-6">{% include "_field.html" with field=form.phone %}</div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6">{% include "_field.html" with field=form.date_of_birth %}</div>
+          <div class="col-sm-6">{% include "_field.html" with field=form.photo %}</div>
+        </div>
+        {% include "_field.html" with field=form.address %}
+      </div>
+
+      <!-- 2. Emergency contact -->
+      <div class="signup-card">
+        <h2><span class="step">2</span> Emergency contact</h2>
+        <div class="row">
+          <div class="col-sm-6">{% include "_field.html" with field=form.emergency_contact_name %}</div>
+          <div class="col-sm-6">{% include "_field.html" with field=form.emergency_contact_phone %}</div>
+        </div>
+        <p class="private-note">Your email, phone, address and emergency contact are only seen by club staff.</p>
+      </div>
+
+      <!-- 3. Your tennis -->
+      <div class="signup-card">
+        <h2><span class="step">3</span> Your tennis</h2>
+        <div class="row">
+          <div class="col-sm-4">{% include "_field.html" with field=form.skill_level %}</div>
+          <div class="col-sm-4">{% include "_field.html" with field=form.playing_hand %}</div>
+          <div class="col-sm-4">{% include "_field.html" with field=form.preferred_play %}</div>
+        </div>
+      </div>
+
+      <!-- 4. Membership plan and fees -->
+      <div class="signup-card" id="fees">
+        <h2><span class="step">4</span> Membership plan and fees</h2>
+        <p>All plans run for 12 months from the day you join and include court access and member events.</p>
+        <div class="plan-options{% if form.membership_type.errors %} has-error{% endif %}">
+          {% for plan in plans %}
+          <label class="plan-option">
+            <input type="radio" name="membership_type" value="{{ plan.value }}" data-fee="{{ plan.fee }}" data-label="{{ plan.label }}"
+                   {% if form.membership_type.value == plan.value %}checked{% endif %} required>
+            <span class="plan-box">
+              <span class="plan-name">{{ plan.label }}</span>
+              <span class="plan-price">${{ plan.fee }}<small> / year</small></span>
+              <span class="plan-who">{{ plan.who }}</span>
+            </span>
+          </label>
+          {% endfor %}
+        </div>
+        {% for error in form.membership_type.errors %}<span class="help-block text-danger">{{ error }}</span>{% endfor %}
+        <p class="placeholder-note">Placeholder fees: the club will confirm its real prices.</p>
+      </div>
+
+      <!-- 5. Payment -->
+      <div class="signup-card">
+        <h2><span class="step">5</span> Payment</h2>
+        <div class="total-due">
+          Amount to pay: <strong id="total-amount">{% if form.membership_type.value %}{% for plan in plans %}{% if plan.value == form.membership_type.value %}${{ plan.fee }} ({{ plan.label }} membership){% endif %}{% endfor %}{% else %}choose a plan above{% endif %}</strong>
+        </div>
+
+        <div class="pay-options{% if form.payment_method.errors %} has-error{% endif %}">
+          {% for radio in form.payment_method %}
+          <label class="pay-option">
+            {{ radio.tag }}
+            <span class="pay-box">
+              <span class="pay-name">{{ radio.choice_label }}</span>
+              {% if radio.data.value == "bank_transfer" %}
+                <span class="pay-detail">Transfer the amount to the club's bank account. We'll give you the account details and your payment reference on the next page.</span>
+              {% else %}
+                <span class="pay-detail">Pay by card or cash at the clubhouse front desk during opening hours, within 14 days of signing up.</span>
+              {% endif %}
+            </span>
+          </label>
+          {% endfor %}
+        </div>
+        {% for error in form.payment_method.errors %}<span class="help-block text-danger">{{ error }}</span>{% endfor %}
+
+        <p class="private-note">Online card payment isn't available yet. Your membership is confirmed once the club receives your payment.</p>
+
+        <div class="checkbox agree{% if form.agree_to_pay.errors %} has-error{% endif %}">
+          <label>{{ form.agree_to_pay }} {{ form.agree_to_pay.label }}</label>
+          {% for error in form.agree_to_pay.errors %}<span class="help-block">{{ error }}</span>{% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-club btn-submit">Sign up</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Show the fee for the chosen plan in the payment section.
+  document.querySelectorAll('input[name="membership_type"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      document.getElementById('total-amount').textContent =
+        '$' + radio.dataset.fee + ' (' + radio.dataset.label + ' membership)';
+    });
+  });
+</script>
+{% endblock %}
