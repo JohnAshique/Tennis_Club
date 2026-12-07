@@ -1,0 +1,49 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}
+  Welcome | Tuggeranong Tennis Club
+{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'signup.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="signup">
+  <div class="container">
+    <h1>Welcome, {{ member.firstname }}!</h1>
+    <p class="lead-text">Thanks for signing up to Tuggeranong Tennis Club. One last step: pay your membership fee.</p>
+
+    <div class="signup-card">
+      <h2>Your membership</h2>
+      <table class="summary-table">
+        <tr><td>Name</td><td>{{ member }}</td></tr>
+        <tr><td>Plan</td><td>{{ member.get_membership_type_display }}</td></tr>
+        <tr><td>Amount to pay</td><td><strong>${{ member.fee }}</strong> per year</td></tr>
+        <tr><td>Payment method</td><td>{{ member.get_payment_method_display }}</td></tr>
+        <tr><td>Payment reference</td><td><strong>{{ member.payment_reference }}</strong></td></tr>
+      </table>
+    </div>
+
+    <div class="signup-card">
+      <h2>How to pay</h2>
+      {% if member.payment_method == "bank_transfer" %}
+        <table class="summary-table">
+          <tr><td>Account name</td><td>Tuggeranong Tennis Club</td></tr>
+          <tr><td>BSB</td><td>000-000</td></tr>
+          <tr><td>Account number</td><td>00000000</td></tr>
+          <tr><td>Reference</td><td><strong>{{ member.payment_reference }}</strong></td></tr>
+        </table>
+        <p>Please include your reference so we can match your payment.</p>
+        <p class="placeholder-note">Placeholder: replace with the club's real bank details</p>
+      {% else %}
+        <p>Visit the clubhouse front desk during opening hours within 14 days and pay <strong>${{ member.fee }}</strong> by card or cash. Quote your reference <strong>{{ member.payment_reference }}</strong>.</p>
+      {% endif %}
+      <p>We'll confirm your membership by email at <strong>{{ member.email }}</strong> once your payment is received.</p>
+    </div>
+
+    <p class="text-center"><a href="/" class="btn-club btn-submit">Back to home</a></p>
+  </div>
+</div>
+{% endblock %}

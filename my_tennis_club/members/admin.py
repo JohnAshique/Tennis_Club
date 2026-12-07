@@ -3,8 +3,8 @@ from .models import Member
 
 
 class MemberAdmin(admin.ModelAdmin):
-  list_display = ("firstname", "lastname", "membership_type", "status", "membership_expiry", "fees_paid", "skill_level",)
-  list_filter = ("status", "membership_type", "fees_paid", "skill_level", "playing_hand", "preferred_play",)
+  list_display = ("firstname", "lastname", "membership_type", "status", "membership_expiry", "fees_paid", "payment_method", "skill_level",)
+  list_filter = ("status", "membership_type", "fees_paid", "payment_method", "skill_level", "playing_hand", "preferred_play",)
   search_fields = ("firstname", "lastname", "email", "phone",)
 
   fieldsets = (
@@ -15,7 +15,7 @@ class MemberAdmin(admin.ModelAdmin):
       "fields": ("email", "address", "emergency_contact_name", "emergency_contact_phone"),
     }),
     ("Membership", {
-      "fields": ("membership_type", "status", "membership_expiry", "fees_paid"),
+      "fields": ("membership_type", "status", "membership_expiry", "fees_paid", "payment_method"),
     }),
     ("Tennis", {
       "fields": ("skill_level", "playing_hand", "preferred_play", "coach"),
