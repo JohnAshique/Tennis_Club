@@ -49,6 +49,9 @@ class MemberDetailPageTests(TestCase):
     self.assertEqual(response.status_code, 200)
     self.assertNotIn("Tennis</h4>", response.content.decode())
 
+  def test_unknown_member_returns_404(self):
+    self.assertEqual(self.client.get("/members/details/9999").status_code, 404)
+
   def test_new_members_default_to_active(self):
     self.assertEqual(make_member().status, Member.Status.ACTIVE)
 

@@ -1,4 +1,4 @@
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.http import HttpResponse
 from django.template import loader
 from django.utils import timezone
@@ -21,8 +21,6 @@ def membership_plans():
      "featured": plan == Member.MembershipType.ADULT}
     for plan, who in PLAN_DETAILS
   ]
-
-
 
 
 def main(request):
@@ -62,8 +60,6 @@ def signup_done(request):
   return render(request, "signup_done.html", {"member": member})
 
 
-
-
 def members(request):
   mymembers = Member.objects.all().values()
   template = loader.get_template('all_members.html')
@@ -74,43 +70,9 @@ def members(request):
 
 
 def details(request, id):
-  mymember = Member.objects.get(id=id)
+  mymember = get_object_or_404(Member, id=id)
   template = loader.get_template('details.html')
   context = {
     'mymember': mymember,
   }
   return HttpResponse(template.render(context, request))
-
-
-def testing(request):
-  template = loader.get_template('template.html')
-  context = {
-    'fruits': ['Apple', 'Banana', 'Cherry'],   
-  }
-  return HttpResponse(template.render(context, request))
-
-
-def details1(request,id):
-  mymember = Member.objects.get(id=id)
-  template = loader.get_template('details1.html')
-  context = {
-    'mymember': mymember,
-  }
-  return HttpResponse(template.render(context, request))
-
-
-
-"""
-def home(request):
-    return HttpResponse("Hello world Home!")
-
-"""
-
-
-"""
-
-def members(request):
-    template = loader.get_template('myfirst.html')
-    return HttpResponse(template.render())
-
-"""
