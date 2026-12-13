@@ -4,23 +4,24 @@ A small Django web app for managing the members of a tennis club. It lists every
 
 ## Features
 
-- Home page with a shared site layout (`master.html`)
-- Member list at `/members/`
-- Member detail pages at `/members/details/<id>`
+- Home page with club information, membership plans and fees
+- Public member sign-up with validation, duplicate-email checks, photo upload and offline payment details (bank transfer or clubhouse) with a payment reference
+- Member list at `/members/` and public member profiles at `/members/details/<id>` (private contact details are never shown publicly)
+- Django admin at `/admin/` with grouped fields, filters and search for managing members, fees and status
 - Custom 404 page
-- Django admin at `/admin/` for managing members
 - Static files served with WhiteNoise
+- Automated tests for the pages, sign-up form, admin and photo uploads
 
 ## Data model
 
-`Member` (in `members/models.py`):
+`Member` (in `members/models.py`) holds:
 
-| Field | Type |
-|---|---|
-| `firstname` | Text (max 255) |
-| `lastname` | Text (max 255) |
-| `phone` | Integer, optional |
-| `joined_date` | Date, optional |
+- **Basic details:** name, phone, date of birth, joined date, photo
+- **Contact (admin only):** email, address, emergency contact
+- **Membership:** plan (junior, adult, senior, family), status, expiry, fees paid, payment method
+- **Tennis:** skill level, playing hand, singles/doubles preference, coach
+
+Yearly fees are defined once in `Member.FEES` and used by both the home page and the sign-up page.
 
 ## Tech stack
 
@@ -55,19 +56,26 @@ my_tennis_club/
    cd Tennis_Club/my_tennis_club
    ```
 
-2. Create and activate a virtual environment:
+2. Create and activate a virtual environment, then install the dependencies:
 
    ```
    python -m venv venv
    venv\Scripts\activate        # Windows
    source venv/bin/activate     # macOS / Linux
+   pip install -r requirements.txt
    ```
 
-3. Install the dependencies:
+3. Set the environment variables (see `.env.example`). For local development:
 
    ```
-   pip install django whitenoise pillow
+   # Windows (PowerShell)
+   $env:DJANGO_DEBUG = "True"
+
+   # macOS / Linux
+   export DJANGO_DEBUG=True
    ```
+
+   With `DJANGO_DEBUG=True` a temporary secret key is generated for you. In production, set `DJANGO_SECRET_KEY` to a long random value and `DJANGO_ALLOWED_HOSTS` to your domain; the app refuses to start without a secret key when debug is off.
 
 4. Set up the database and create an admin user:
 
@@ -76,13 +84,21 @@ my_tennis_club/
    python manage.py createsuperuser
    ```
 
-5. Collect static files and start the server:
+5. Start the server:
 
    ```
-   python manage.py collectstatic
    python manage.py runserver
    ```
 
-6. Open http://127.0.0.1:8000/ for the site, or http://127.0.0.1:8000/admin/ to manage members.
+   Open http://127.0.0.1:8000/ for the site, or http://127.0.0.1:8000/admin/ to manage members.
 
-> `DEBUG` is set to `False` in `settings.py`. For local development, set it to `True` so you get detailed error pages.
+## Running the tests
+
+```
+python manage.py test members
+```
+
+## Deployment notes
+
+- Run `python manage.py collectstatic` to build the static files that WhiteNoise serves.
+- Uploaded member photos are served by Django, which is fine for a small site; use proper file storage for anything larger.
