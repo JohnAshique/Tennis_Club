@@ -1,8 +1,10 @@
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.http import HttpResponse
 from django.template import loader
 from django.utils import timezone
-from .forms import SignupForm
+from .forms import SignupForm, create_login
 from .models import Member
 
 
@@ -39,9 +41,12 @@ def signup(request):
   if request.method == "POST":
     form = SignupForm(request.POST, request.FILES)
     if form.is_valid():
-      member = form.save(commit=False)
-      member.joined_date = timezone.localdate()
-      member.save()
+      with transaction.atomic():
+        member = form.save(commit=False)
+        member.joined_date = timezone.localdate()
+        create_login(member, form.cleaned_data["password1"])
+        member.save()
+      # Not logged in automatically: the confirmation page asks them to log in.
       # Remember who just signed up, so the confirmation page can't be opened for other members.
       request.session["signup_member_id"] = member.pk
       return redirect("signup_done")
@@ -57,6 +62,14 @@ def signup_done(request):
   return render(request, "signup_done.html", {"member": member})
 
 
+@login_required
+def profile(request):
+  # Staff accounts (like the admin) have no member record.
+  member = getattr(request.user, "member", None)
+  return render(request, "profile.html", {"member": member})
+
+
+@login_required
 def members(request):
   mymembers = Member.objects.all().values()
   template = loader.get_template('all_members.html')
@@ -66,6 +79,7 @@ def members(request):
   return HttpResponse(template.render(context, request))
 
 
+@login_required
 def details(request, id):
   mymember = get_object_or_404(Member, id=id)
   template = loader.get_template('details.html')

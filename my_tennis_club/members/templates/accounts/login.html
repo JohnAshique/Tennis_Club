@@ -1,0 +1,31 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Log in | Tuggeranong Tennis Club{% endblock %}
+
+{% block auth_content %}
+<h1>Member log in</h1>
+<p class="lead-text">Log in with the email you signed up with.</p>
+
+<div class="signup-card auth-card">
+  {% if next and not user.is_authenticated %}
+    <div class="alert alert-info">Please log in to see that page.</div>
+  {% endif %}
+  {% for error in form.non_field_errors %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endfor %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "_field.html" with field=form.username %}
+    {% include "_field.html" with field=form.password %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="btn-club btn-submit">Log in</button>
+  </form>
+
+  <p class="auth-links">
+    <a href="{% url 'password_reset' %}">Forgot your password?</a><br>
+    Not a member yet? <a href="{% url 'signup' %}">Sign up</a>
+  </p>
+  <p class="private-note">Joined before online accounts existed? Use "Forgot your password?" with the email the club has for you to set your first password.</p>
+</div>
+{% endblock %}

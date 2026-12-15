@@ -113,6 +113,12 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+# Member login: where to send people who aren't logged in, and where to go after logging in or out.
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'profile'
+LOGOUT_REDIRECT_URL = 'main'
+
+
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 

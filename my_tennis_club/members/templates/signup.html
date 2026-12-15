@@ -41,6 +41,11 @@
           <div class="col-sm-6">{% include "_field.html" with field=form.photo %}</div>
         </div>
         {% include "_field.html" with field=form.address %}
+        <div class="row">
+          <div class="col-sm-6">{% include "_field.html" with field=form.password1 %}</div>
+          <div class="col-sm-6">{% include "_field.html" with field=form.password2 %}</div>
+        </div>
+        <p class="private-note">You'll log in with your email and this password to see your membership. Already a member? <a href="{% url 'login' %}">Log in</a>.</p>
       </div>
 
       <!-- 2. Emergency contact -->
