@@ -17,7 +17,6 @@
     <h1>Tuggeranong Tennis Club</h1>
     <p>Tennis for all ages and abilities in the heart of Tuggeranong.</p>
     <a href="{% url 'signup' %}" class="btn-club btn-ball">Become a Member</a>
-    <a href="{% url 'members' %}" class="btn-club btn-outline">Meet our Members</a>
   </section>
 
   <!-- 2. About the club -->
@@ -102,21 +101,11 @@
     <div class="container">
       <h2>The club in numbers</h2>
       <div class="row">
-        <div class="col-sm-4">
+        <div class="col-sm-6">
           <div class="stat-num">{{ member_count }}</div>
           <div class="stat-label">Members</div>
         </div>
-        <div class="col-sm-4">
-          <div class="stat-num">
-            {% if newest_member %}
-              <a href="{% url 'details' newest_member.id %}">{{ newest_member }}</a>
-            {% else %}
-              —
-            {% endif %}
-          </div>
-          <div class="stat-label">Newest member</div>
-        </div>
-        <div class="col-sm-4">
+        <div class="col-sm-6">
           <div class="stat-num">{{ first_year|default:"—" }}</div>
           <div class="stat-label">Members since</div>
         </div>

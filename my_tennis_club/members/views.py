@@ -24,14 +24,11 @@ def membership_plans():
 
 
 def main(request):
-    newest_member = (Member.objects.exclude(joined_date=None)
-                     .order_by('-joined_date').first())
     first_joined = (Member.objects.exclude(joined_date=None)
                     .order_by('joined_date').values_list('joined_date', flat=True).first())
     template = loader.get_template('main.html')
     context = {
         'member_count': Member.objects.count(),
-        'newest_member': newest_member,
         'first_year': first_joined.year if first_joined else None,
         'plans': membership_plans(),
     }
