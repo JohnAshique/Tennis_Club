@@ -56,6 +56,18 @@ class MemberDetailPageTests(TestCase):
     self.assertEqual(make_member().status, Member.Status.ACTIVE)
 
 
+class HomePagePrivacyTests(TestCase):
+
+  def test_home_page_does_not_link_to_or_name_members(self):
+    m = make_member(firstname="Zelda", lastname="Newest", joined_date=timezone.localdate())
+    html = self.client.get("/").content.decode()
+    self.assertNotIn("Meet our Members", html)
+    self.assertNotIn("Newest member", html)
+    self.assertNotIn("Zelda", html)
+    self.assertNotIn(f"/members/details/{m.id}", html)
+    self.assertNotIn('href="/members/"', html)
+
+
 @override_settings(MEDIA_ROOT=TEMP_MEDIA)
 class MemberPhotoTests(TestCase):
 
