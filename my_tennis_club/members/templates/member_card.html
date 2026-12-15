@@ -1,4 +1,4 @@
-{# Shared member card used by details.html. Shows public fields only. #}
+{# Member card other logged-in members see (details.html). No contact details, phone or date of birth. #}
 <div class="mycard">
   <h1>{{ mymember.firstname }} {{ mymember.lastname }}</h1>
 
@@ -6,8 +6,6 @@
     <img src="{{ mymember.photo.url }}" alt="Photo of {{ mymember }}" class="member-photo">
   {% endif %}
 
-  <p>Phone {{ mymember.phone }}</p>
-  <p>Date of birth: {{ mymember.date_of_birth|default:"Not set" }}</p>
   <p>Member since: {{ mymember.joined_date }}</p>
 
   {% if mymember.membership_type %}

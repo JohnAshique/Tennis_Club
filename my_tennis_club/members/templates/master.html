@@ -14,9 +14,23 @@
 <body>
 
 <div class="topnav">
-  <a href="/">HOME</a> |
-  <a href="/members">MEMBERS</a>
-  <a href="{% url 'signup' %}" class="btn-signup">Sign up</a>
+  <a href="/">HOME</a>
+  {% if user.is_authenticated %}
+    | <a href="{% url 'members' %}">MEMBERS</a>
+  {% endif %}
+  <span class="nav-right">
+    {% if user.is_authenticated %}
+      {# Member's first name; staff accounts without a member record fall back to their username. #}
+      <a href="{% url 'profile' %}" class="nav-user" title="My profile">{% firstof user.member.firstname user.first_name user.get_username %}</a>
+      <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="btn-signup">Log out</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Log in</a>
+      <a href="{% url 'signup' %}" class="btn-signup">Sign up</a>
+    {% endif %}
+  </span>
 </div>
 
 {% block content %}

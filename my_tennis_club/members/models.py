@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -67,6 +68,13 @@ class Member(models.Model):
   playing_hand = models.CharField(max_length=5, choices=PlayingHand.choices, blank=True)
   preferred_play = models.CharField(max_length=7, choices=PreferredPlay.choices, blank=True)
   coach = models.CharField("coach assigned", max_length=255, blank=True)
+
+  # Login account. Created when someone signs up, or the first time an existing
+  # member uses "Forgot password?" with the email address on their record.
+  user = models.OneToOneField(
+    settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+    related_name="member", verbose_name="login account",
+  )
 
   def __str__(self):
     return f"{self.firstname} {self.lastname}"
