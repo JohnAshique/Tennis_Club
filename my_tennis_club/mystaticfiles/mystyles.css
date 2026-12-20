@@ -19,15 +19,18 @@ body {
 }
 /* Sign up button, pinned to the right of the top bar */
 .topnav { display: flex; align-items: center; gap: 6px; }
-.topnav a.btn-signup {
-  margin-left: auto;
+.topnav .nav-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+.topnav .logout-form { margin: 0; }
+.topnav a.btn-signup, .topnav button.btn-signup {
+  border: 0;
+  font: inherit;
   background-color: #d9f23c;
   color: #1f2937;
   padding: 6px 20px;
   border-radius: 30px;
   transition: transform .2s;
 }
-.topnav a.btn-signup:hover { text-decoration: none; transform: translateY(-2px); }
+.topnav a.btn-signup:hover, .topnav button.btn-signup:hover { text-decoration: none; transform: translateY(-2px); }
 .mycard {
   background-color: #f1f1f1;
   background-image: linear-gradient(to bottom, #375BDC, #4D70EF); 

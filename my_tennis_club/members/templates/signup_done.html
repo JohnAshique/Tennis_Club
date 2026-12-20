@@ -43,7 +43,13 @@
       <p>We'll confirm your membership by email at <strong>{{ member.email }}</strong> once your payment is received.</p>
     </div>
 
-    <p class="text-center"><a href="/" class="btn-club btn-submit">Back to home</a></p>
+    <div class="signup-card">
+      <h2>Your account is ready</h2>
+      <p>Log in with your email <strong>{{ member.email }}</strong> and the password you just chose to see your membership, payment status and details.</p>
+      <p><a href="{% url 'login' %}" class="btn-club btn-submit">Log in</a></p>
+    </div>
+
+    <p class="text-center"><a href="/">Back to home</a></p>
   </div>
 </div>
 {% endblock %}

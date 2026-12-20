@@ -1,0 +1,15 @@
+{% extends "master.html" %}
+{% load static %}
+{# Shared layout for the login and password reset pages. #}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'signup.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="signup">
+  <div class="container">
+    {% block auth_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

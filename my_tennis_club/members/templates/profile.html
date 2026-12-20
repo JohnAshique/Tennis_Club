@@ -1,0 +1,79 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}
+  My profile | Tuggeranong Tennis Club
+{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'signup.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="signup">
+  <div class="container">
+    {% if member %}
+      <h1>Hi, {{ member.firstname }}</h1>
+      <p class="lead-text">Your membership at Tuggeranong Tennis Club.</p>
+
+      {% if member.photo %}
+        <img src="{{ member.photo.url }}" alt="Photo of {{ member }}" class="profile-photo">
+      {% endif %}
+
+      <div class="signup-card">
+        <h2>Membership</h2>
+        <table class="summary-table">
+          <tr><td>Plan</td><td>{{ member.get_membership_type_display|default:"Not set" }}</td></tr>
+          <tr><td>Status</td><td><span class="status-badge status-{{ member.status }}">{{ member.get_status_display }}</span></td></tr>
+          <tr><td>Member since</td><td>{{ member.joined_date|default:"Not recorded" }}</td></tr>
+          <tr><td>Membership expires</td><td>{{ member.membership_expiry|default:"Not set yet" }}</td></tr>
+          <tr><td>Fees</td><td>
+            {% if member.fees_paid %}
+              Paid
+            {% elif member.fee %}
+              <strong>Not paid yet</strong> (${{ member.fee }} per year)
+            {% else %}
+              Not paid yet
+            {% endif %}
+          </td></tr>
+          <tr><td>Payment method</td><td>{{ member.get_payment_method_display|default:"Not set" }}</td></tr>
+          <tr><td>Payment reference</td><td><strong>{{ member.payment_reference }}</strong></td></tr>
+        </table>
+      </div>
+
+      <div class="signup-card">
+        <h2>Your details</h2>
+        <table class="summary-table">
+          <tr><td>Name</td><td>{{ member }}</td></tr>
+          <tr><td>Email</td><td>{{ member.email|default:"Not set" }}</td></tr>
+          <tr><td>Phone</td><td>{{ member.phone|default:"Not set" }}</td></tr>
+          <tr><td>Date of birth</td><td>{{ member.date_of_birth|default:"Not set" }}</td></tr>
+          <tr><td>Address</td><td>{{ member.address|default:"Not set"|linebreaksbr }}</td></tr>
+          <tr><td>Emergency contact</td><td>
+            {% if member.emergency_contact_name %}{{ member.emergency_contact_name }}{% if member.emergency_contact_phone %}, {{ member.emergency_contact_phone }}{% endif %}{% else %}Not set{% endif %}
+          </td></tr>
+        </table>
+        <p class="private-note">Only you and club staff can see these details.</p>
+      </div>
+
+      <div class="signup-card">
+        <h2>Your tennis</h2>
+        <table class="summary-table">
+          <tr><td>Skill level</td><td>{{ member.get_skill_level_display|default:"Not set" }}</td></tr>
+          <tr><td>Plays</td><td>{{ member.get_playing_hand_display|default:"Not set" }}</td></tr>
+          <tr><td>Prefers</td><td>{{ member.get_preferred_play_display|default:"Not set" }}</td></tr>
+          <tr><td>Coach</td><td>{{ member.coach|default:"None assigned" }}</td></tr>
+        </table>
+      </div>
+
+      <p class="text-center private-note">Need to change something? Contact the club and we'll update your details.</p>
+    {% else %}
+      <h1>My profile</h1>
+      <div class="signup-card auth-card">
+        <p>You're logged in as <strong>{{ user.get_username }}</strong>, but this account isn't linked to a club member, so there's no membership to show.</p>
+        {% if user.is_staff %}<p><a href="{% url 'admin:index' %}">Go to the admin page</a></p>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
